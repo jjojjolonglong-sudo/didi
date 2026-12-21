@@ -87,6 +87,7 @@ button.plain{background:var(--btnbg)}button.red{background:var(--pink)}
 .dn{font-size:12px;font-weight:700}
 .st{margin-top:3px;padding:2px 3px;min-height:19px;font-size:11px;line-height:15px;border-radius:5px 0 0 5px;white-space:nowrap;overflow:hidden;text-overflow:clip}
 .st.done{opacity:.45;text-decoration:line-through}
+#stpop{position:fixed;z-index:50;margin:0;pointer-events:none;box-sizing:border-box;transition:width .18s ease-out;box-shadow:2px 2px 4px rgba(var(--shc),.25)}   /* 호버로 늘어난 log 띠 */
 .stamp,.pv{width:60px;height:72px;padding:0;background:var(--yel);cursor:pointer;flex:none;clip-path:var(--stamp)}
 .sw{filter:var(--shadow);flex:none}
 /* 컬렉션: 6열 고정 격자. 날짜 도장·우표·이모지 스티커가 모두 같은 한 칸. 그림자는 우표 칸에만 한 겹 */
@@ -565,7 +566,24 @@ function calLines(){
   let g='';ys.forEach(y=>g+=line(0,y,W,y));xs.forEach(x=>g+=line(x,0,x,H));
   c.insertAdjacentHTML('beforeend',`<svg class="calsvg" fill="none" stroke="var(--blue)" stroke-linecap="round">${g}</svg>`);
 }
-new ResizeObserver(()=>requestAnimationFrame(calLines)).observe($('cal'));   // 화면 크기·칸 높이가 바뀌거나 탭이 보일 때 다시 그림
+new ResizeObserver(()=>requestAnimationFrame(calLines)).observe($('cal'));
+/* log 띠 호버: 잘린 띠에 마우스를 올리면 같은 모양의 띠가 위에 떠서 뒤로 늘어나며 전체 글씨를 보여줌 (마우스가 있는 기기만) */
+if(matchMedia('(hover:hover)').matches){
+  const pop=document.createElement('div');pop.id='stpop';document.body.appendChild(pop);
+  const hide=()=>{pop.style.display='none';pop.src=null};
+  $('cal').addEventListener('mouseover',e=>{
+    const st=e.target.closest('.st');if(!st||pop.src===st)return;
+    if(st.scrollWidth<=st.clientWidth){hide();return}   // 안 잘린 띠는 그대로
+    const r=st.getBoundingClientRect();pop.src=st;
+    pop.className=st.className;pop.setAttribute('style',st.getAttribute('style')||'');pop.textContent=st.textContent;
+    Object.assign(pop.style,{display:'block',left:r.left+'px',top:r.top+'px',width:r.width+'px',maxWidth:(innerWidth-r.left-8)+'px'});
+    const full=Math.min(st.scrollWidth+2,innerWidth-r.left-8);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{if(pop.src===st)pop.style.width=full+'px'}));
+  });
+  $('cal').addEventListener('mouseout',e=>{if(!e.relatedTarget||!e.relatedTarget.closest||e.relatedTarget.closest('.st')!==pop.src)hide()});
+  addEventListener('scroll',hide,true);
+  pop.style.display='none';
+}   // 화면 크기·칸 높이가 바뀌거나 탭이 보일 때 다시 그림
 $('cal').onclick=e=>{const g=e.target.closest('[data-cg]');if(g){const k=g.dataset.cg;CEX.has(k)?CEX.delete(k):CEX.add(k);renderCal();return}const m=e.target.closest('[data-idx]');if(m){openIdx(ix(m.dataset.idx),false,m.closest('[data-d]')?.dataset.d);return}const c=e.target.closest('.cell[data-d]');if(!c)return;const st=e.target.closest('.st');openDlg(st?find(st.dataset.id):null,c.dataset.d)};
 function tilt(id,max){let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))|0;const a=((h&1023)/1023)*2-1,b=(((h>>>10)&1023)/1023)*2-1;return `rotate(${(a*max).toFixed(2)}deg) translate(${(b*.4).toFixed(2)}px,${(a*.4).toFixed(2)}px)`}
 function mixKey(s){let h=0x811c9dc5;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,0x2c1b3c6d);h^=h>>>12;h=Math.imul(h,0x297a2d39);h^=h>>>15;return h>>>0}   // 글자 하나만 달라도(연속된 날짜) 값이 크게 달라지게 섞음
