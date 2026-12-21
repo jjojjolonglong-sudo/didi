@@ -73,11 +73,13 @@ button:nth-child(2n),.cell:nth-child(2n),input:nth-of-type(2n){border-radius:var
 .cell{min-height:88px;max-height:170px;overflow-y:auto;background:var(--cellbg);border:var(--bw) solid var(--bd);border-radius:var(--r);padding:3px;cursor:pointer}
 .cell.today{background:var(--today);border-width:2.75px}
 /* 기본 스킨: 캘린더는 표처럼 — 칸 사이 틈 없이 파랑 펜선, 표의 왼쪽·오른쪽 끝 세로선은 없음 */
-html:not(.sk-poster) .cal{gap:0;border-top:1.25px solid var(--blue)}
-html:not(.sk-poster) .cal>.wd,html:not(.sk-poster) .cal>.cell{border:0;border-radius:0;border-bottom:1.25px solid var(--blue)}
-html:not(.sk-poster) .cal>:not(:nth-child(7n+1)){border-left:1.25px solid var(--blue)}
-html:not(.sk-poster) .cal>.wd{padding:5px 0}
-html:not(.sk-poster) .cal>.cell.today .dn{color:var(--blue)}.cell.blank{border:0;cursor:default}
+.cal{gap:0;border-top:1.25px solid var(--blue)}
+.cal>.wd,.cal>.cell{border:0;border-radius:0;border-bottom:1.25px solid var(--blue)}
+.cal>:not(:nth-child(7n+1)){border-left:1.25px solid var(--blue)}
+.cal>.wd{padding:5px 0}
+.cal{position:relative;border-top-color:transparent}.cal>.wd,.cal>.cell{border-color:transparent}   /* 칸 선 자리는 그대로 두고, 실제 선은 아래 손그림 그림판(svg)이 그려요 */
+.calsvg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.cal>.cell.today .dn{color:var(--blue)}.cell.blank{border:0;cursor:default}
 .dn{font-size:12px;font-weight:700}
 .st{margin-top:3px;padding:2px 3px;min-height:19px;font-size:11px;line-height:15px;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:clip}
 .st.done{opacity:.45;text-decoration:line-through}
@@ -169,26 +171,18 @@ dialog.view .foot{display:none}
 .dt2{margin-top:14px;border-top:2px dashed var(--dash);padding-top:10px}.dt2>summary{font-size:13px;font-weight:800;color:var(--sub);cursor:pointer;list-style:none}.dt2>summary::before{content:"▸ "}.dt2[open]>summary::before{content:"▾ "}
 .foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:16px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:var(--r);font-size:14px}
-/* ---------- 스킨: 포스터 계열. 레몬·피스타치오·나나·장미는 포스터 구조에 색만 바꾼 것 ---------- */
-/* 포스터 (prps·TDTD와 같은 색 — 미색 종이·파란 잉크·코랄 분홍) */
-html.sk-poster{--hr:var(--bd);--cellbg:transparent;--btnbg:var(--field);--bw:1.5px;--r:0;--r2:0;--rB:0;--rC:0;--ink:#1c3a80;--bd:#2a60c6;--blue:#2a60c6;--muted:#7584ad;--sub:#7584ad;--bg:#e9e6cf;--card:#f4f2e3;--field:#f4f2e3;--paper:#fbfaf0;--today:#f8dcd8;--yel:#f8dcd8;--pink:#ef7f86;--red:#e05d68;--on:#f4f2e3;--shc:42,96,198;--grid:rgba(42,96,198,.1);--rule:rgba(42,96,198,.22);--dash:rgba(42,96,198,.3);--gray:rgba(42,96,198,.14);--grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .16 0 0 0 0 .38 0 0 0 0 .78 0 0 0 .1 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+/* ---------- 색 바리에이션 스킨: 구조(손그림 네모·테두리 없음·모눈·표 캘린더)는 기본과 같고 색만 바꿔요 ---------- */
+html.sk-poster{--field:color-mix(in srgb,var(--card) 89%,var(--ink));--hr:var(--ink)}   /* 버튼·입력칸 = 종이색에 잉크를 살짝 섞은 색 */
+/* 포스터 (prps·TDTD와 같은 색 — 미색·파란 잉크·코랄 분홍) */
+html.sk-poster{--ink:#1c3a80;--blue:#2a60c6;--muted:#7584ad;--sub:#7584ad;--bg:#e9e6cf;--card:#f4f2e3;--paper:#fbfaf0;--today:#f8dcd8;--yel:#f8dcd8;--pink:#ef7f86;--red:#e05d68;--on:#f4f2e3;--shc:42,96,198;--grid:rgba(42,96,198,.13);--rule:rgba(42,96,198,.22);--dash:rgba(42,96,198,.3);--gray:rgba(42,96,198,.14)}
 /* 레몬 */
-html.sk-poster.sk-lemon{--ink:#2e2468;--bd:#6b4fc6;--blue:#6b4fc6;--muted:#8a80b4;--sub:#8a80b4;--bg:#efe8c9;--card:#f8f4de;--field:#f8f4de;--paper:#fcfaee;--today:#e4dcf3;--yel:#e4dcf3;--pink:#f3cf4b;--red:#d2486a;--on:#f8f4de;--shc:107,79,198;--grid:rgba(107,79,198,.1);--rule:rgba(107,79,198,.22);--dash:rgba(107,79,198,.3);--gray:rgba(107,79,198,.14);--grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42 0 0 0 0 .31 0 0 0 0 .78 0 0 0 .09 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+html.sk-poster.sk-lemon{--ink:#2e2468;--blue:#6b4fc6;--muted:#8a80b4;--sub:#8a80b4;--bg:#efe8c9;--card:#f8f4de;--paper:#fcfaee;--today:#e4dcf3;--yel:#e4dcf3;--pink:#f3cf4b;--red:#d2486a;--on:#f8f4de;--shc:107,79,198;--grid:rgba(107,79,198,.13);--rule:rgba(107,79,198,.22);--dash:rgba(107,79,198,.3);--gray:rgba(107,79,198,.14)}
 /* 피스타치오 */
-html.sk-poster.sk-pista{--ink:#1d4434;--bd:#2f7a58;--blue:#2f7a58;--muted:#7a9a89;--sub:#7a9a89;--bg:#dfe9d6;--card:#eff4e6;--field:#eff4e6;--paper:#f8faf2;--today:#fbdccd;--yel:#fbdccd;--pink:#f59c7d;--red:#e0775a;--on:#eff4e6;--shc:47,122,88;--grid:rgba(47,122,88,.1);--rule:rgba(47,122,88,.22);--dash:rgba(47,122,88,.3);--gray:rgba(47,122,88,.14);--grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .18 0 0 0 0 .48 0 0 0 0 .35 0 0 0 .09 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+html.sk-poster.sk-pista{--ink:#1d4434;--blue:#2f7a58;--muted:#7a9a89;--sub:#7a9a89;--bg:#dfe9d6;--card:#eff4e6;--paper:#f8faf2;--today:#fbdccd;--yel:#fbdccd;--pink:#f59c7d;--red:#e0775a;--on:#eff4e6;--shc:47,122,88;--grid:rgba(47,122,88,.13);--rule:rgba(47,122,88,.22);--dash:rgba(47,122,88,.3);--gray:rgba(47,122,88,.14)}
 /* 나나 */
-html.sk-poster.sk-nana{--ink:#ae116d;--bd:#eb068d;--blue:#eb068d;--muted:#b07a9c;--sub:#b07a9c;--bg:#e4f3fb;--card:#f4f9fc;--field:#f4f9fc;--paper:#fbfdfe;--today:#b5e4f8;--yel:#b5e4f8;--pink:#f7b6d6;--red:#eb068d;--on:#f4f9fc;--shc:235,6,141;--grid:rgba(235,6,141,.1);--rule:rgba(235,6,141,.22);--dash:rgba(235,6,141,.3);--gray:rgba(235,6,141,.14);--grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .72 0 0 0 0 .9 0 0 0 .07 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+html.sk-poster.sk-nana{--ink:#ae116d;--blue:#eb068d;--muted:#b07a9c;--sub:#b07a9c;--bg:#e4f3fb;--card:#f4f9fc;--paper:#fbfdfe;--today:#b5e4f8;--yel:#b5e4f8;--pink:#f7b6d6;--red:#eb068d;--on:#f4f9fc;--shc:235,6,141;--grid:rgba(235,6,141,.13);--rule:rgba(235,6,141,.22);--dash:rgba(235,6,141,.3);--gray:rgba(235,6,141,.14)}
 /* 장미 */
-html.sk-poster.sk-rose{--ink:#2f4a2a;--bd:#a8263a;--blue:#a8263a;--muted:#8f8a6a;--sub:#8f8a6a;--bg:#efe6c6;--card:#f8f1d9;--field:#f8f1d9;--paper:#fcf8ea;--today:#f4cfc6;--yel:#f4cfc6;--pink:#8fa566;--red:#a8263a;--on:#f8f1d9;--shc:168,38,58;--grid:rgba(168,38,58,.1);--rule:rgba(168,38,58,.22);--dash:rgba(168,38,58,.3);--gray:rgba(168,38,58,.14);--grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .52 0 0 0 0 .55 0 0 0 0 .3 0 0 0 .09 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
-html.sk-poster{background-image:var(--grain),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:180px 180px,22px 22px,22px 22px}   /* 종이 질감 + 모눈 (선 색은 스킨 잉크색을 옅게) */
-.sk-poster button:not(.on):hover{filter:brightness(.96)}
-.sk-poster .tabs button:not(.on){color:var(--bd)}
-.sk-poster dialog{box-shadow:4px 4px 0 var(--pink)}
-.sk-poster dialog::backdrop{background:rgba(var(--shc),.16)}
-.sk-poster .cell.today{border-width:2.5px}
-.sk-poster .dtl{border-radius:0}
-.sk-poster #addf{background:var(--bg) var(--grain)}
-.sk-poster #toast{border-radius:0;box-shadow:3px 3px 0 var(--pink)}
+html.sk-poster.sk-rose{--ink:#2f4a2a;--blue:#a8263a;--muted:#8f8a6a;--sub:#8f8a6a;--bg:#efe6c6;--card:#f8f1d9;--paper:#fcf8ea;--today:#f4cfc6;--yel:#f4cfc6;--pink:#8fa566;--red:#a8263a;--on:#f8f1d9;--shc:168,38,58;--grid:rgba(168,38,58,.13);--rule:rgba(168,38,58,.22);--dash:rgba(168,38,58,.3);--gray:rgba(168,38,58,.14)}
 </style>
 <script>/* 스킨: 화면이 그려지기 전에 먼저 적용 (깜빡임 방지) */
 try{const k=localStorage.getItem("didi_skin");if(k&&k!=="basic"){document.documentElement.classList.add("sk-poster");if(k!=="poster")document.documentElement.classList.add("sk-"+k)}}catch(e){}</script>
@@ -541,7 +535,33 @@ function renderCal(){
   }
   h+='<div class="cell blank"></div>'.repeat((7-(first.getDay()+n)%7)%7);   // 마지막 주 빈칸 채우기 (표 선이 끝까지 이어지게)
   $('cal').innerHTML=h;
+  calLines();
 }
+/* 캘린더 표 선: 펜으로 그은 듯 아주 살짝 흔들리는 선. 같은 달은 항상 같은 모양(날짜로 고정한 난수) */
+function calLines(){
+  const c=$('cal');if(!c)return;c.querySelector('.calsvg')?.remove();
+  const kids=[...c.children];if(!kids.length||!c.offsetWidth)return;
+  const B=c.getBoundingClientRect(),W=B.width,lw=1.25,hf=lw/2;
+  let seed=mixKey(S.month.getFullYear()+'-'+S.month.getMonth());
+  const rnd=()=>{seed=(Math.imul(seed^(seed>>>15),2246822519)+0x6b3a9f1)>>>0;return seed/4294967296};
+  const ys=[hf],xs=[];
+  for(let i=0;i<kids.length;i+=7){const r=kids[i].getBoundingClientRect();ys.push(r.bottom-B.top-hf)}
+  for(let j=1;j<7&&j<kids.length;j++)xs.push(kids[j].getBoundingClientRect().left-B.left+hf);
+  const H=ys[ys.length-1];
+  const line=(x0,y0,x1,y1)=>{   // 흔들림: 전체 기울기 + 완만한 물결(0.5px 안팎) + 끝이 살짝 넘치거나 덜 닿음
+    const L=Math.hypot(x1-x0,y1-y0),ux=(x1-x0)/L,uy=(y1-y0)/L,nx=-uy,ny=ux;
+    const e0=(rnd()-.35)*3,e1=(rnd()-.35)*3,t0=(rnd()-.5)*1.1,t1=(rnd()-.5)*1.1;
+    const n=Math.max(2,Math.round(L/45)),P=[];
+    for(let i=0;i<=n;i++){const f=i/n,d=-e0+(L+e0+e1)*f,o=t0+(t1-t0)*f+(i&&i<n?(rnd()-.5)*.9:0);P.push([x0+ux*d+nx*o,y0+uy*d+ny*o])}
+    let p=`M${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}`;
+    for(let i=1;i<P.length-1;i++){const m=[(P[i][0]+P[i+1][0])/2,(P[i][1]+P[i+1][1])/2];p+=`Q${P[i][0].toFixed(1)} ${P[i][1].toFixed(1)} ${m[0].toFixed(1)} ${m[1].toFixed(1)}`}
+    p+=`L${P[P.length-1][0].toFixed(1)} ${P[P.length-1][1].toFixed(1)}`;
+    return `<path d="${p}" stroke-width="${(1.05+rnd()*.4).toFixed(2)}"/>`;
+  };
+  let g='';ys.forEach(y=>g+=line(0,y,W,y));xs.forEach(x=>g+=line(x,0,x,H));
+  c.insertAdjacentHTML('beforeend',`<svg class="calsvg" fill="none" stroke="var(--blue)" stroke-linecap="round">${g}</svg>`);
+}
+new ResizeObserver(()=>requestAnimationFrame(calLines)).observe($('cal'));   // 화면 크기·칸 높이가 바뀌거나 탭이 보일 때 다시 그림
 $('cal').onclick=e=>{const g=e.target.closest('[data-cg]');if(g){const k=g.dataset.cg;CEX.has(k)?CEX.delete(k):CEX.add(k);renderCal();return}const m=e.target.closest('[data-idx]');if(m){openIdx(ix(m.dataset.idx),false,m.closest('[data-d]')?.dataset.d);return}const c=e.target.closest('.cell[data-d]');if(!c)return;const st=e.target.closest('.st');openDlg(st?find(st.dataset.id):null,c.dataset.d)};
 function tilt(id,max){let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))|0;const a=((h&1023)/1023)*2-1,b=(((h>>>10)&1023)/1023)*2-1;return `rotate(${(a*max).toFixed(2)}deg) translate(${(b*.4).toFixed(2)}px,${(a*.4).toFixed(2)}px)`}
 function mixKey(s){let h=0x811c9dc5;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,0x2c1b3c6d);h^=h>>>12;h=Math.imul(h,0x297a2d39);h^=h>>>15;return h>>>0}   // 글자 하나만 달라도(연속된 날짜) 값이 크게 달라지게 섞음
