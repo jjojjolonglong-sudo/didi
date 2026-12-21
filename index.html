@@ -45,18 +45,22 @@ dialog.view .pkr input::placeholder{color:transparent}
 .spin{display:inline-block;width:18px;height:18px;border:3px solid var(--gray);border-top-color:var(--blue);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px;margin-right:8px}
 @keyframes sp{to{transform:rotate(360deg)}}
 textarea{min-height:70px;max-height:200px;resize:vertical}
-button{cursor:pointer;border:var(--bw) solid var(--bd);border-radius:var(--r);background:var(--yel);padding:7px 12px;font-weight:700}
+/* 버튼 = 작은 라벨 스티커: 낮고 작게, 글씨 한 단계 가늘게, 아래쪽에만 얇은 그림자 */
+button{cursor:pointer;border:var(--bw) solid var(--bd);border-radius:6px 3px 5px 4px/4px 5px 3px 6px;background:var(--yel);padding:5px 11px;font-size:14px;line-height:1.3;font-weight:600;box-shadow:0 1px 0 rgba(var(--shc),.22),0 2px 3px rgba(var(--shc),.1)}
+button:focus-visible{outline:1.5px solid var(--blue);outline-offset:2px}
+button:active{transform:translateY(1px);box-shadow:0 .5px 0 rgba(var(--shc),.22)}
+button:nth-child(2n){border-radius:3px 6px 4px 5px/5px 4px 6px 3px}button:nth-child(3n){border-radius:5px 6px 3px 6px/6px 3px 5px 4px}
 button.plain{background:var(--btnbg)}button.red{background:var(--pink)}
 .hide{display:none!important}
-button:nth-child(2n),.cell:nth-child(2n),input:nth-of-type(2n){border-radius:var(--rB)}button:nth-child(3n),.cell:nth-child(3n),select{border-radius:var(--rC)}
+.cell:nth-child(2n),input:nth-of-type(2n){border-radius:var(--rB)}.cell:nth-child(3n),select{border-radius:var(--rC)}
 .row{display:flex;gap:8px;align-items:center}
 .tabs{display:flex;gap:6px;margin-bottom:12px}
-.tabs button{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--btnbg);padding:10px 2px}
-.tabs .rl{flex:none;width:44px;padding:0;font-size:20px;line-height:1}
+.tabs button{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--btnbg);padding:7px 2px;font-size:15px}
+.tabs .rl{flex:none;width:40px;padding:0;font-size:20px;line-height:1}
 .tabs button.on{background:var(--blue);color:var(--on)}
 .todo{display:flex;gap:10px;align-items:center;padding:2px 0;line-height:1.2;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .todo input{width:18px;height:18px;flex:none;accent-color:var(--blue)}
-.todo .pin{flex:none;width:22px;height:22px;margin:0 -4px 0 -5px;padding:0;border:0;background:none;cursor:pointer;position:relative;color:var(--ink)}   /* 수정 핀: 글씨와 같은 색 동그라미 */
+.todo .pin{flex:none;width:22px;height:22px;margin:0 -4px 0 -5px;padding:0;border:0;background:none;box-shadow:none;cursor:pointer;position:relative;color:var(--ink)}   /* 수정 핀: 글씨와 같은 색 동그라미 */
 .todo .pin::after{content:'';position:absolute;left:5px;top:5px;width:12px;height:12px;border-radius:50%;background:currentColor}
 .todo .pin:hover::after{transform:scale(1.15)}
 .todo.soon .pin{color:var(--red)}.todo.done .pin{color:var(--muted)}
@@ -107,7 +111,7 @@ button:nth-child(2n),.cell:nth-child(2n),input:nth-of-type(2n){border-radius:var
 .cal-head .wl{font-size:13px}
 .em{margin-left:2px;font-size:11px;font-weight:400}
 .em span{cursor:pointer}
-.seg{display:flex;gap:6px;margin-bottom:10px}.seg button{flex:1;min-width:0;background:var(--btnbg);padding:6px 2px;font-size:14px}.seg button.on{background:var(--yel)}
+.seg{display:flex;gap:6px;margin-bottom:10px}.seg button{flex:1;min-width:0;background:var(--btnbg);padding:4px 2px;font-size:14px}.seg button.on{background:var(--yel)}
 .hd{display:flex;align-items:baseline;gap:8px}.jump{position:relative;cursor:pointer;display:inline-block}
 .jd{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;padding:0;border:0;cursor:pointer}
 .tl{font-size:12px;color:var(--blue);cursor:pointer;font-weight:700}
