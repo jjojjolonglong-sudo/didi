@@ -72,7 +72,12 @@ button:nth-child(2n),.cell:nth-child(2n),input:nth-of-type(2n){border-radius:var
 .wd{text-align:center;font-weight:700;font-size:13px}
 .cell{min-height:88px;max-height:170px;overflow-y:auto;background:var(--cellbg);border:var(--bw) solid var(--bd);border-radius:var(--r);padding:3px;cursor:pointer}
 .cell.today{background:var(--today);border-width:2.75px}
-html:not(.sk-poster) .cell{border:1.25px solid var(--blue)}html:not(.sk-poster) .cell.today{border-width:2.25px}   /* 기본 스킨: 날짜칸은 하이라이트 파랑 펜선 */.cell.blank{border:0;cursor:default}
+/* 기본 스킨: 캘린더는 표처럼 — 칸 사이 틈 없이 파랑 펜선, 표의 왼쪽·오른쪽 끝 세로선은 없음 */
+html:not(.sk-poster) .cal{gap:0;border-top:1.25px solid var(--blue)}
+html:not(.sk-poster) .cal>.wd,html:not(.sk-poster) .cal>.cell{border:0;border-radius:0;border-bottom:1.25px solid var(--blue)}
+html:not(.sk-poster) .cal>:not(:nth-child(7n+1)){border-left:1.25px solid var(--blue)}
+html:not(.sk-poster) .cal>.wd{padding:5px 0}
+html:not(.sk-poster) .cal>.cell.today .dn{color:var(--blue)}.cell.blank{border:0;cursor:default}
 .dn{font-size:12px;font-weight:700}
 .st{margin-top:3px;padding:2px 3px;min-height:19px;font-size:11px;line-height:15px;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:clip}
 .st.done{opacity:.45;text-decoration:line-through}
@@ -534,6 +539,7 @@ function renderCal(){
     const it=bookGroups(ord(S.logs.filter(l=>onDay(l,key,t))),key).map(g=>g.L?`<div class="st done cg" data-cg="${esc(g.k)}" title="${esc(g.t)}" style="background:${col(g.L[0])};color:${fg(col(g.L[0]))}">${esc(g.t)}</div>`+(CEX.has(g.k)?g.L.map(one).join(''):''):one(g)).join('');
     h+=`<div class="cell ${key===t?'today':''}" data-d="${key}"><div class="dn">${d}<span class="em">${stampsOn(key).map(x=>`<span data-idx="${x.id}" title="${esc(x.name)}">${esc(x.emoji)}</span>`).join('')}</span></div>${it}</div>`;
   }
+  h+='<div class="cell blank"></div>'.repeat((7-(first.getDay()+n)%7)%7);   // 마지막 주 빈칸 채우기 (표 선이 끝까지 이어지게)
   $('cal').innerHTML=h;
 }
 $('cal').onclick=e=>{const g=e.target.closest('[data-cg]');if(g){const k=g.dataset.cg;CEX.has(k)?CEX.delete(k):CEX.add(k);renderCal();return}const m=e.target.closest('[data-idx]');if(m){openIdx(ix(m.dataset.idx),false,m.closest('[data-d]')?.dataset.d);return}const c=e.target.closest('.cell[data-d]');if(!c)return;const st=e.target.closest('.st');openDlg(st?find(st.dataset.id):null,c.dataset.d)};
